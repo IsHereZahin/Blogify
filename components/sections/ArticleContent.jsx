@@ -1,13 +1,10 @@
-export default function ArticleContent() {
-    return (
-        <div className="article-content">
-            <p>
-                Tailwind CSS has revolutionized the way developers approach web styling with its utility-first methodology. With the release of Tailwind CSS v4, the framework has taken another significant leap forward, introducing a host of new features and improvements that make it even more powerful and developer-friendly.
-            </p>
+// blog for dangerouslySetInnerHTML - https://stackoverflow.com/questions/37337289/react-js-set-innerhtml-vs-dangerouslysetinnerhtml
 
-            <p>
-                Have you started using Tailwind CSS v4 yet? What features are you most excited about? Share your thoughts and experiences in the comments below!
-            </p>
-        </div>
+export default function ArticleContent({ description }) {
+    return (
+        <div
+            className="article-content prose max-w-none"
+            dangerouslySetInnerHTML={{ __html: description }}
+        />
     );
 }

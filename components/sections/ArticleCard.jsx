@@ -1,20 +1,45 @@
+import Image from "next/image";
 import BookmarkIcon from "../icons/BookmarkIcon";
+import Link from "next/link";
+import slugify from "@/utils/slugify";
+import getFirstParagraphFromHTML from "@/utils/getFirstParagraphFromHTML";
 
-export default function ArticleCard() {
+export default function ArticleCard({ blog }) {
+    const { title, author, description, date, category } = blog;
+    const slug = slugify(title);
+    const shortDescription = getFirstParagraphFromHTML(description);
+
     return (
         <article className="mb-10 pb-10 border-b border-gray-200">
             <div className="flex items-center mb-4">
-                <img src="https://learnwithsumit.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Finstructor.de111715.jpg&w=828&q=75" alt="Author" className="h-6 w-6 rounded-full mr-2" />
-                <span className="text-sm font-medium">Sumit Saha</span>
+                <Image
+                    src={author.avatar}
+                    alt={author.name}
+                    width={24}
+                    height={24}
+                    className="rounded-full mr-2"
+                />
+                <span className="text-sm font-medium">{author.name}</span>
             </div>
-            <a href="./details.html" className="text-xl font-bold mb-2 hover:underline cursor-pointer">The Ultimate Guide to Tailwind CSS v4: What's New and Improved</a>
-            <p className="text-gray-700 mb-4">Discover the latest features and improvements in Tailwind CSS v4 and how they can enhance your web development workflow.</p>
+
+            <Link
+                href={`/blog/${slug}`}
+                className="text-xl font-bold mb-2 hover:underline cursor-pointer block"
+            >
+                {title}
+            </Link>
+
+            <p className="text-gray-700 mb-4">
+                {shortDescription}...
+            </p>
+
             <div className="flex justify-between items-center">
                 <div className="flex items-center text-gray-500 text-sm">
-                    <span>May 14</span>
+                    <span>{date}</span>
                     <span className="mx-1">·</span>
-                    <span className="bg-gray-100 px-2 py-1 rounded-full">Web Development</span>
+                    <span className="bg-gray-100 px-2 py-1 rounded-full">{category}</span>
                 </div>
+
                 <button className="text-gray-400 hover:text-gray-600">
                     <BookmarkIcon />
                 </button>
