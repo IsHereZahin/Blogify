@@ -1,6 +1,6 @@
-'use client' // Error boundaries must be Client Components
+"use client"; // Error components must be Client Components
 
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
 export default function ErrorPage({ error, reset }) {
     useEffect(() => {
@@ -10,9 +10,10 @@ export default function ErrorPage({ error, reset }) {
 
     return (
         <div>
-            <h2>Something went wrong!</h2>
+            <p className="text-lg text-red-500">Something went wrong!</p>
+            <p className="text-md text-red-500">{error?.message}</p>
             <button
-            className='bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition-colors cursor-pointer'
+            className="cursor-pointer mt-3 bg-emerald-500 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded"
                 onClick={
                     // Attempt to recover by trying to re-render the segment
                     () => reset()
@@ -21,5 +22,5 @@ export default function ErrorPage({ error, reset }) {
                 Try again
             </button>
         </div>
-    )
+    );
 }
