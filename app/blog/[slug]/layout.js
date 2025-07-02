@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
 
 export default function BlogDetailsLayout({ children }) {
     return (
-        <div className="lg:w-2/3 lg:pr-12">
+        <>
             {children}
-        </div>
+        </>
     );
 }

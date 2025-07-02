@@ -1,9 +1,9 @@
 // suppressHydrationWarning - https://nextjs.org/docs/messages/react-hydration-error
 
 import Header from "@/components/sections/Header";
+import MobileBottomNav from "@/components/sections/MobileBottomNav";
 import Sidebar from "@/components/sections/Sidebar";
 import "./globals.css";
-import MobileBottomNav from "@/components/sections/MobileBottomNav";
 
 export const metadata = {
   title: "LWS Blogify",
@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
         <section className="py-10 border-t border-gray-200">
           <div className="container mx-auto px-4">
             <div className="flex flex-col lg:flex-row">
-              {children}
+              <div className="lg:w-2/3 lg:pr-12">{children}</div>
               <Sidebar />
             </div>
           </div>

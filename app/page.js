@@ -1,6 +1,7 @@
 import ArticlesFeed from "@/components/sections/ArticlesFeed";
 import { getBlogs } from "@/lib/blog";
 import { sortBlogs } from "@/utils/sortBlogs";
+import { Suspense } from "react";
 
 export default async function Home({ searchParams }) {
   const blogs = await getBlogs();
@@ -19,5 +20,9 @@ export default async function Home({ searchParams }) {
   // sort filter
   const sortedBlogs = sortBlogs(filteredBlogs, sort);
 
-  return <ArticlesFeed blogs={sortedBlogs} />;
+  return (
+    <Suspense fallback={<div>Loading articles...</div>}>
+      <ArticlesFeed blogs={sortedBlogs} />
+    </Suspense>
+  );
 }
