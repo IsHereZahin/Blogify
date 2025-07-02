@@ -1,8 +1,8 @@
-import Image from "next/image";
-import BookmarkIcon from "../icons/BookmarkIcon";
-import Link from "next/link";
-import slugify from "@/utils/slugify";
 import getFirstParagraphFromHTML from "@/utils/getFirstParagraphFromHTML";
+import slugify from "@/utils/slugify";
+import Image from "next/image";
+import Link from "next/link";
+import BookmarkIcon from "../icons/BookmarkIcon";
 
 export default function ArticleCard({ blog }) {
     const { title, author, description, date, category } = blog;

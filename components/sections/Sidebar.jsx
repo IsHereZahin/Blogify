@@ -1,4 +1,4 @@
-import DiscoverMoreTags from "../icons/DiscoverMoreTags";
+import DiscoverMoreTags from "../ui/DiscoverMoreTags";
 import FooterLinks from "./FooterLinks";
 
 export default function Sidebar() {

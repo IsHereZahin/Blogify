@@ -7,8 +7,8 @@ export default function RecommendedArticlesSection({ recommendedBlogs }) {
                 <h3 className="text-xl font-bold mb-6">Recommended Blogs</h3>
 
                 <div className="grid grid-cols-2 gap-4">
-                    {recommendedBlogs.map((blog) => (
-                        <RecommendedArticleCard key={blog.title} blog={blog} />
+                    {recommendedBlogs.map((blog, index) => (
+                        <RecommendedArticleCard key={index + 1} blog={blog} />
                     ))}
                 </div>
             </div>

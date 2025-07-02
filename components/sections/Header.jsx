@@ -12,8 +12,8 @@ export default function Header() {
                         <Image
                             src={Logo}
                             alt="Logo"
-                            className="h-12"
-                            priority
+                            width={128}
+                            height={128}
                         />
                     </Link>
                 </div>

@@ -11,7 +11,7 @@ export default function ArticleDetailHeader({ title, author, date, category }) {
                     alt={author.name}
                     width={48}
                     height={48}
-                    className="h-12 w-12 rounded-full mr-4"
+                    className="rounded-full mr-4"
                 />
                 <div>
                     <div className="flex items-center">

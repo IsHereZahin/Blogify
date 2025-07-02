@@ -1,8 +1,8 @@
+import getFirstParagraphFromHTML from "@/utils/getFirstParagraphFromHTML";
 import slugify from "@/utils/slugify";
+import Image from "next/image";
 import Link from "next/link";
 import BookmarkIcon from "../icons/BookmarkIcon";
-import Image from "next/image";
-import getFirstParagraphFromHTML from "@/utils/getFirstParagraphFromHTML";
 
 export default function RecommendedArticleCard({ blog }) {
     const { title, author, description, date, category } = blog;
@@ -17,7 +17,7 @@ export default function RecommendedArticleCard({ blog }) {
                     alt={author.name}
                     width={24}
                     height={24}
-                    className="h-6 w-6 rounded-full mr-2"
+                    className="rounded-full mr-2"
                 />
                 <span className="text-sm font-medium">{author.name}</span>
             </div>
